@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: CI (Node)
+    uses: Will855/.github/.github/workflows/ci-node.yml@v1
+    with:
+      node-version: "22"
+      working-directory: "."
+      package-manager: "pnpm"
+      # El package.json no tiene campo packageManager: se fija la version aqui.
+      pnpm-version: "9"
+      run-tests: false
